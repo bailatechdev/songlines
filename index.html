@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONGLINES · Constellations</title>
+<meta name="description" content="Every catalog is a map of a life. SONGLINES charts the recurring threads and connections across the discographies of Eminem, Taylor Swift, Kendrick Lamar, and more, as interactive constellations.">
+<meta name="theme-color" content="#06070c">
+<meta property="og:title" content="SONGLINES · Constellations">
+<meta property="og:description" content="Every catalog is a map of a life. Explore recurring threads across artists' discographies as interactive constellations.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>SONG<span>LINES</span></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="artists" id="artists"></div>
+  <div class="legend" id="legend"></div>
+  <p class="hint">SCROLL to zoom · DRAG the space to move around · DRAG a star to play with it · CLICK a song for its story · CLICK a thread above to isolate it</p>
+</header>
+<main>
+  <div class="stage">
+    <svg id="cosmos" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="zoomctl">
+      <button id="zin" title="Zoom in">+</button>
+      <button id="zout" title="Zoom out">−</button>
+      <button id="zreset" title="Reset view">⌂</button>
+    </div>
+  </div>
+</main>
+<div id="tip"></div>
+<aside id="panel"><button class="x" onclick="closePanel()">×</button><div id="panel-body"></div></aside>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

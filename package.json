@@ -1,0 +1,17 @@
+{
+  "name": "songlines",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive constellations of recurring threads across artists' discographies.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}
