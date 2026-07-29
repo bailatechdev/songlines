@@ -31,6 +31,43 @@ for (let i = 0; i < 170; i++) {
   s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
   s.style.animationDuration = (2.5 + Math.random() * 3).toFixed(2) + 's';
 }
+/* shooting stars — self-contained, own layer, nothing below depends on it */
+const gShoot = el('g', {}, svg);
+const shootDefs = el('defs', {}, gShoot);
+const shootGrad = el('linearGradient', {
+  id: 'shootTrail', gradientUnits: 'userSpaceOnUse', x1: -120, y1: 0, x2: 0, y2: 0,
+}, shootDefs);
+el('stop', { offset: '0%', 'stop-color': '#fff', 'stop-opacity': 0 }, shootGrad);
+el('stop', { offset: '100%', 'stop-color': '#dfe6ff', 'stop-opacity': 0.95 }, shootGrad);
+
+function spawnShootingStar() {
+  const fromLeft = Math.random() < 0.7;
+  const x0 = fromLeft ? -80 + Math.random() * W * 0.4 : W * 0.6 + Math.random() * W * 0.45;
+  const y0 = -60 + Math.random() * H * 0.5;
+  const deg = fromLeft ? 20 + Math.random() * 26 : 134 + Math.random() * 26;
+  const dist = 520 + Math.random() * 640;
+  const dur = 600 + Math.random() * 300;
+
+  const g = el('g', { transform: `translate(${x0.toFixed(1)},${y0.toFixed(1)}) rotate(${deg.toFixed(1)})` }, gShoot);
+  const mv = el('g', {}, g);
+  mv.classList.add('shoot');
+  mv.style.setProperty('--shoot-dist', dist.toFixed(0) + 'px');
+  mv.style.animationDuration = dur.toFixed(0) + 'ms';
+  el('line', { x1: -120, y1: 0, x2: 0, y2: 0, stroke: 'url(#shootTrail)', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, mv);
+  el('circle', { cx: 0, cy: 0, r: 1.9, fill: '#fff' }, mv);
+
+  const done = () => g.remove();
+  mv.addEventListener('animationend', done);
+  window.setTimeout(done, dur + 500); // safety net: never leak a node
+}
+
+(function loopShootingStars() {
+  window.setTimeout(() => {
+    if (!document.hidden) spawnShootingStar();
+    loopShootingStars();
+  }, 3000 + Math.random() * 5000);
+})();
+
 const gGhost = el('g', {}, svg), gLinks = el('g', {}, svg), gNodes = el('g', {}, svg);
 
 /* physics point */
