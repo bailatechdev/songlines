@@ -57,6 +57,13 @@ svg text{font-family:Inter,sans-serif; user-select:none}
 .lit{stroke-width:2.6 !important; opacity:.95 !important}
 .twinkle{animation:tw 3.5s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.12}50%{opacity:.8}}
+.shoot{animation:shoot 750ms cubic-bezier(.3,.5,.35,1) forwards; filter:drop-shadow(0 0 5px rgba(223,230,255,.8))}
+@keyframes shoot{
+  0%{transform:translateX(0); opacity:0}
+  12%{opacity:1}
+  72%{opacity:1}
+  100%{transform:translateX(var(--shoot-dist,700px)); opacity:0}
+}
 #tip{
   position:fixed; z-index:50; pointer-events:none; max-width:290px;
   background:rgba(12,14,22,.94); border:1px solid rgba(255,255,255,.12);
