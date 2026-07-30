@@ -68,8 +68,11 @@ svg text{font-family:Inter,sans-serif; user-select:none}
   position:fixed; z-index:50; pointer-events:none; max-width:290px;
   background:rgba(12,14,22,.94); border:1px solid rgba(255,255,255,.12);
   border-radius:12px; padding:12px 15px; font-size:12px; line-height:1.5;
-  backdrop-filter:blur(8px); display:none; box-shadow:0 12px 40px rgba(0,0,0,.6);
+  backdrop-filter:blur(8px); box-shadow:0 12px 40px rgba(0,0,0,.6);
+  opacity:0; transform:translateY(10px) scale(.92);
+  transition:opacity .22s ease, transform .22s cubic-bezier(.2,.9,.25,1);
 }
+#tip.show{opacity:1; transform:none}
 #tip .t{font-family:"Space Grotesk",sans-serif; font-size:14.5px; font-weight:600; margin-bottom:2px}
 #tip .m{color:var(--mut); font-size:11px; margin-bottom:6px}
 #tip .d{color:#c2c5d4}
