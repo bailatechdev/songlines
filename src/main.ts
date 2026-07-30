@@ -99,7 +99,7 @@ function showTip(s: Song, x: number, y: number) {
   const A = CUR!.A;
   tip.innerHTML = `<div class="t">${s.t}</div><div class="m">${s.y} · ${s.a}</div><div class="d">${s.d}</div>` +
     s.th.map((k) => `<span class="c" style="--c:${A.threads[k].c}">${A.threads[k].n}</span>`).join('');
-  tip.style.display = 'block';
+  tip.classList.add('show');
   const r = tip.getBoundingClientRect();
   let px = x + 18, py = y + 16;
   if (px + r.width > innerWidth - 12) px = x - r.width - 18;
@@ -107,7 +107,7 @@ function showTip(s: Song, x: number, y: number) {
   tip.style.left = px + 'px';
   tip.style.top = py + 'px';
 }
-function hideTip() { tip.style.display = 'none'; }
+function hideTip() { tip.classList.remove('show'); }
 
 /* highlight / filter */
 function applyState(hoverId: string | null) {
